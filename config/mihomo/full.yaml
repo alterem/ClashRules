@@ -1,4 +1,20 @@
 rules:
+  # ---- 微信 / 腾讯：最先匹配，全部直连 ----
+  - DOMAIN-SUFFIX,weixin.qq.com,DIRECT
+  - DOMAIN-SUFFIX,wechat.com,DIRECT
+  - DOMAIN-SUFFIX,servicewechat.com,DIRECT
+  - DOMAIN-SUFFIX,weixinbridge.com,DIRECT
+  - DOMAIN-SUFFIX,qq.com,DIRECT
+  - DOMAIN-SUFFIX,qpic.cn,DIRECT
+  - DOMAIN-SUFFIX,qlogo.cn,DIRECT
+  - DOMAIN-SUFFIX,gtimg.cn,DIRECT
+  - DOMAIN-SUFFIX,gtimg.com,DIRECT
+  - DOMAIN-SUFFIX,tenpay.com,DIRECT
+  - DOMAIN-SUFFIX,myqcloud.com,DIRECT
+  - DOMAIN-SUFFIX,tencent-cloud.net,DIRECT
+  - IP-ASN,45090,DIRECT,no-resolve    # 腾讯云（国内）
+  - IP-ASN,132203,DIRECT,no-resolve   # 腾讯海外
+  - IP-ASN,132591,DIRECT,no-resolve   # 腾讯（国内/海外均有）
   - DOMAIN-SUFFIX,bing.com,🚀 默认代理
   - RULE-SET,reject_tracker,🛑 屏蔽
   - RULE-SET,private_domain,🎯 直连
@@ -18,6 +34,18 @@ rules:
   - RULE-SET,netflix_ip,🎥 NETFLIX,no-resolve
   - RULE-SET,cn_ip,🎯 直连
   - MATCH,🐟 漏网之鱼
+
+dns:
+  fake-ip-filter:
+    - "+.qq.com"
+    - "+.weixin.qq.com"
+    - "+.wechat.com"
+    - "+.qpic.cn"
+    - "+.qlogo.cn"
+    - "+.gtimg.cn"
+    - "+.servicewechat.com"
+    - "+.pub.3gppnetwork.org"
+    - "+.sql.tencentcdb.com"
 
 rule-anchor:
   ip: &ip {type: http, interval: 86400, behavior: ipcidr, format: mrs}
