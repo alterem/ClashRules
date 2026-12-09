@@ -26,6 +26,7 @@ rules:
   - RULE-SET,netflix_domain,🎥 NETFLIX
   - RULE-SET,spotify_domain,🎵 SPOTIFY
   - RULE-SET,disney_domain,🎬 DISNEY
+  - RULE-SET,nintendo_domain,🎮 任天堂
   - RULE-SET,google_domain,🚀 默认代理
   - RULE-SET,gfw_domain,🚀 默认代理
   - RULE-SET,geolocation-!cn,🚀 默认代理
@@ -63,6 +64,7 @@ rule-providers:
   netflix_domain: {<<: *domain, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/netflix.mrs"}
   spotify_domain: {<<: *domain, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/spotify.mrs"}
   disney_domain: {<<: *domain, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/disney.mrs"}
+  nintendo_domain: {<<: *domain, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/nintendo.mrs"}
   gfw_domain: {<<: *domain, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/gfw.mrs"}
   geolocation-!cn: {<<: *domain, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-!cn.mrs"}
   cn_domain: {<<: *domain, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs"}
@@ -79,12 +81,14 @@ group-anchor:
   us: &us "(?i)🇺🇸|美|united[ _-]*states|(?:^|[^A-Za-z])usa?(?:[^A-Za-z]|$)"
 
 proxy-groups:
-  - {name: 🚀 默认代理, type: select, proxies: [♻️ 自动选择, 🇺🇸 美国节点, 🇭🇰 香港节点, 🇸🇬 新加坡节点, 🇹🇷 土耳其节点, 🇳🇬 尼日利亚节点, 🇹🇼 台湾节点, 🇯🇵 日本节点, 🇲🇾 马来西亚节点, 🌐 全部节点, DIRECT]}
+  - {name: 🚀 默认代理, type: select, proxies: [🇺🇸 美国节点, 🇭🇰 香港节点, 🇸🇬 新加坡节点, 🇹🇷 土耳其节点, 🇳🇬 尼日利亚节点, 🇹🇼 台湾节点, 🇯🇵 日本节点, 🇲🇾 马来西亚节点, 🌐 全部节点, DIRECT, ♻️ 自动选择]}
   - {name: ♻️ 自动选择, type: url-test, include-all: true, exclude-filter: *exclude, tolerance: 50, interval: 300}
   - {name: 📹 YOUTUBE, type: select, proxies: [🇺🇸 美国流媒体, 🇭🇰 香港节点, 🇸🇬 新加坡节点, 🚀 默认代理, 🇺🇸 美国节点, 🌐 全部节点]}
   - {name: 🎥 NETFLIX, type: select, proxies: [🇺🇸 美国流媒体, 🇹🇷 土耳其节点, 🇸🇬 新加坡节点, 🚀 默认代理, 🇺🇸 美国节点, 🌐 全部节点]}
   - {name: 🎵 SPOTIFY, type: select, proxies: [🇺🇸 美国流媒体, 🇹🇷 土耳其节点, 🇸🇬 新加坡节点, 🚀 默认代理, 🇺🇸 美国节点, 🌐 全部节点]}
   - {name: 🎬 DISNEY, type: select, proxies: [🇺🇸 美国流媒体, 🇹🇷 土耳其节点, 🇸🇬 新加坡节点, 🚀 默认代理, 🇺🇸 美国节点, 🌐 全部节点]}
+  # 任天堂：eShop / 游戏下载走专用分组，日本节点优先
+  - {name: 🎮 任天堂, type: select, proxies: [🇯🇵 日本节点, 🇭🇰 香港节点, 🚀 默认代理, 🇺🇸 美国节点, 🌐 全部节点, DIRECT]}
   - {name: 🎯 直连, type: select, proxies: [DIRECT, 🚀 默认代理]}
   - {name: 🐟 漏网之鱼, type: select, proxies: [🚀 默认代理, ♻️ 自动选择, 🇺🇸 美国节点, 🇭🇰 香港节点, 🇸🇬 新加坡节点, 🇹🇷 土耳其节点, 🌐 全部节点, DIRECT]}
   - {name: 🛑 屏蔽, type: select, proxies: [REJECT, DIRECT, 🚀 默认代理]}
