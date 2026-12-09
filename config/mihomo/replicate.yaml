@@ -1,3 +1,7 @@
+# 延迟按单次往返统计（与机场原订阅一致），并发建连加速
+unified-delay: true
+tcp-concurrent: true
+
 hosts:
   maven.one: 192.168.6.16
   r.npmjs.one: 192.168.6.16
