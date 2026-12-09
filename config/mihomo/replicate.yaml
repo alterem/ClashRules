@@ -11,17 +11,69 @@ hosts:
   aios.ce-dev.shsnc.com: 192.168.101.10
   keycloak.ce-dev.shsnc.com: 192.168.101.10
 
+# 完整 DNS 配置：合并型客户端（Clash Verge Rev / Mihomo Party）对普通顶层键是整段替换，
+# 只写 fake-ip-filter 会把机场自带的 dns 整段覆盖掉，导致 DNS 走系统解析、fake-ip 失效。
 dns:
+  enable: true
+  cache-algorithm: arc
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  direct-nameserver:
+    - https://doh.pub/dns-query
+    - https://dns.alidns.com/dns-query
+  direct-nameserver-follow-policy: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  ipv6: false
+  prefer-h3: false
+  respect-rules: true
+  use-system-hosts: false
+  nameserver:
+    - "https://dns.cloudflare.com/dns-query#🚀 默认代理"
+    - "https://dns.google/dns-query#🚀 默认代理"
+  proxy-server-nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+  nameserver-policy:
+    "rule-set:cn_domain":
+      - https://doh.pub/dns-query
+      - https://dns.alidns.com/dns-query
   fake-ip-filter:
-    - "+.qq.com"
-    - "+.weixin.qq.com"
-    - "+.wechat.com"
-    - "+.qpic.cn"
-    - "+.qlogo.cn"
-    - "+.gtimg.cn"
-    - "+.servicewechat.com"
-    - "+.pub.3gppnetwork.org"
-    - "+.sql.tencentcdb.com"
+    - "*.lan"
+    - "*.local"
+    - "*.direct"
+    - "*.localhost"
+    - time.*.com
+    - ntp.*.com
+    - time.*.gov
+    - time.*.apple.com
+    - time.windows.com
+    - time.nist.gov
+    - +.pool.ntp.org
+    - "*.msftconnecttest.com"
+    - "*.msftncsi.com"
+    - localhost.ptlogin2.qq.com
+    - "*.cmpassport.com"
+    - "*.mcdn.bilivideo.cn"
+    - "*.battlenet.com.cn"
+    - +.wotgame.cn
+    - +.wggames.cn
+    - +.wowsgame.cn
+    - id6.me
+    - lens.l.google.com
+    - captive.apple.com
+    - connectivitycheck.gstatic.com
+    # 腾讯 / 微信补充：避免 fake-ip 影响登录与支付
+    - +.qq.com
+    - +.weixin.qq.com
+    - +.wechat.com
+    - +.qpic.cn
+    - +.qlogo.cn
+    - +.gtimg.cn
+    - +.servicewechat.com
+    - +.pub.3gppnetwork.org
+    - +.sql.tencentcdb.com
 
 rules:
   # ---- 微信 / 腾讯：最先匹配，全部直连 ----
@@ -74,23 +126,23 @@ rule-anchor:
   class: &class {type: http, interval: 86400, behavior: classical, format: text}
 
 rule-providers:
-  private_domain: {<<: *domain, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.mrs"}
-  private_ip: {<<: *ip, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/private.mrs"}
+  private_domain: {<<: *domain, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/private.mrs"}
+  private_ip: {<<: *ip, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/private.mrs"}
   proxy_tracker: {<<: *class, url: "https://raw.githubusercontent.com/alterem/ClashRules/refs/heads/main/proxy.list"}
   direct_tracker: {<<: *class, url: "https://raw.githubusercontent.com/alterem/ClashRules/refs/heads/main/direct.list"}
   reject_tracker: {<<: *class, url: "https://raw.githubusercontent.com/alterem/ClashRules/refs/heads/main/reject.list"}
-  google_domain: {<<: *domain, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google.mrs"}
-  youtube_domain: {<<: *domain, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.mrs"}
-  netflix_domain: {<<: *domain, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/netflix.mrs"}
-  spotify_domain: {<<: *domain, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/spotify.mrs"}
-  disney_domain: {<<: *domain, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/disney.mrs"}
-  nintendo_domain: {<<: *domain, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/nintendo.mrs"}
-  gfw_domain: {<<: *domain, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/gfw.mrs"}
-  geolocation-!cn: {<<: *domain, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-!cn.mrs"}
-  cn_domain: {<<: *domain, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs"}
-  cn_ip: {<<: *ip, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.mrs"}
-  google_ip: {<<: *ip, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/google.mrs"}
-  netflix_ip: {<<: *ip, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/netflix.mrs"}
+  google_domain: {<<: *domain, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/google.mrs"}
+  youtube_domain: {<<: *domain, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/youtube.mrs"}
+  netflix_domain: {<<: *domain, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/netflix.mrs"}
+  spotify_domain: {<<: *domain, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/spotify.mrs"}
+  disney_domain: {<<: *domain, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/disney.mrs"}
+  nintendo_domain: {<<: *domain, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/nintendo.mrs"}
+  gfw_domain: {<<: *domain, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/gfw.mrs"}
+  geolocation-!cn: {<<: *domain, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/geolocation-!cn.mrs"}
+  cn_domain: {<<: *domain, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/cn.mrs"}
+  cn_ip: {<<: *ip, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/cn.mrs"}
+  google_ip: {<<: *ip, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/google.mrs"}
+  netflix_ip: {<<: *ip, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/netflix.mrs"}
 
 # 分组公共片段（用法同 rule-anchor）
 # exclude：统一排除 回国/校园/游戏/教育 线路，以及 套餐/到期/官网 这类信息节点
@@ -102,7 +154,7 @@ group-anchor:
 
 proxy-groups:
   - {name: 🚀 默认代理, type: select, proxies: [🇺🇸 美国节点, 🇭🇰 香港节点, 🇸🇬 新加坡节点, 🇹🇷 土耳其节点, 🇳🇬 尼日利亚节点, 🇹🇼 台湾节点, 🇯🇵 日本节点, 🇲🇾 马来西亚节点, 🌐 全部节点, DIRECT, ♻️ 自动选择]}
-  - {name: ♻️ 自动选择, type: url-test, include-all: true, exclude-filter: *exclude, tolerance: 50, interval: 300}
+  - {name: ♻️ 自动选择, type: url-test, include-all: true, exclude-filter: *exclude, url: "http://cp.cloudflare.com/generate_204", timeout: 2000, max-failed-times: 3, expected-status: 204, lazy: true, tolerance: 50, interval: 300}
   - {name: 📹 YOUTUBE, type: select, proxies: [🇺🇸 美国流媒体, 🇭🇰 香港节点, 🇸🇬 新加坡节点, 🚀 默认代理, 🇺🇸 美国节点, 🌐 全部节点]}
   - {name: 🎥 NETFLIX, type: select, proxies: [🇺🇸 美国流媒体, 🇹🇷 土耳其节点, 🇸🇬 新加坡节点, 🚀 默认代理, 🇺🇸 美国节点, 🌐 全部节点]}
   - {name: 🎵 SPOTIFY, type: select, proxies: [🇺🇸 美国流媒体, 🇹🇷 土耳其节点, 🇸🇬 新加坡节点, 🚀 默认代理, 🇺🇸 美国节点, 🌐 全部节点]}
